@@ -29,15 +29,22 @@ if (ENVIRONMENT === 'development') {
 
 // Configurações de Banco de Dados
 if (ENVIRONMENT === 'production') {
-    define('DB_HOST', 'sql307.infinityfree.com');
-    define('DB_NAME', 'if0_39957673_saberconecta');
-    define('DB_USER', 'if0_39957673');
-    define('DB_PASS', 'devweb2025');
+    define('DB_HOST', getenv('DB_HOST'));
+    define('DB_NAME', getenv('DB_NAME'));
+    define('DB_USER', getenv('DB_USER'));
+    define('DB_PASS', getenv('DB_PASS'));
 } else {
-    define('DB_HOST', 'localhost');
-    define('DB_NAME', 'saberconecta');
-    define('DB_USER', 'root');
-    define('DB_PASS', '');
+    define('DB_HOST', getenv('DB_HOST'));
+    define('DB_NAME', getenv('DB_NAME'));
+    define('DB_USER', getenv('DB_USER'));
+    define('DB_PASS', getenv('DB_PASS'));
+}
+
+foreach ([DB_HOST, DB_NAME, DB_USER, DB_PASS] as $value) {
+    if ($value === false || $value === '') {
+        http_response_code(500);
+        exit('Database configuration is missing.');
+    }
 }
 
 // Configurações da Aplicação
